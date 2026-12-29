@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">书摊课的两个位置</title>
+  <desc id="desc">假设前四题的关键判断已经完成，学员保存练习册前回看了第 1 题。说继续时接到第 5 题的公平比较设计，明确说只评第 1 题时则看第 1 题。</desc>
+  <defs>
+    <style>
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:21px; text-anchor:middle; fill:#153d36 }
+      .note { font-weight:bold; fill:#125747 }
+      .num { font:700 23px Arial,sans-serif; fill:#fffefa }
+      .muted { fill:#48675d }
+    </style>
+  </defs>
+  <rect width="840" height="246" rx="20" fill="#f5f6ef"/>
+  <text x="90" y="41" class="note">回看第 1 题</text>
+  <text x="618" y="41" class="note" style="fill:#9b431f">说“继续”时从这里开始</text>
+  <path d="M90 53V71M84 65 90 71 96 65" stroke="#125747" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M618 53V71M612 65 618 71 624 65" stroke="#aa4b20" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 109H486" stroke="#125747" stroke-width="4"/>
+  <path d="M486 109H750" stroke="#93aca0" stroke-width="3" stroke-dasharray="6 7"/>
+  <g fill="#125747">
+    <circle cx="90" cy="109" r="31" fill="#f5f6ef" stroke="#125747" stroke-width="2.5"/>
+    <circle cx="90" cy="109" r="25"/>
+    <circle cx="222" cy="109" r="25"/>
+    <circle cx="354" cy="109" r="25"/>
+    <circle cx="486" cy="109" r="25"/>
+    <circle cx="618" cy="109" r="29" fill="#fff1de" stroke="#ad4e23" stroke-width="3"/>
+    <circle cx="750" cy="109" r="25" fill="#fffefa" stroke="#98aca3" stroke-width="2.5"/>
+  </g>
+  <g>
+    <text class="num" x="90" y="117">1</text>
+    <text class="num" x="222" y="117">2</text>
+    <text class="num" x="354" y="117">3</text>
+    <text class="num" x="486" y="117">4</text>
+    <text class="num" x="618" y="117" style="fill:#9b431f">5</text>
+    <text class="num" x="750" y="117" style="fill:#48675d">6</text>
+    <text x="90" y="174">暂选时段</text>
+    <text x="222" y="174">筛选证据</text>
+    <text x="354" y="174">按小时算</text>
+    <text x="486" y="174">修改提案</text>
+    <text x="618" y="174" class="note" style="fill:#9b431f">公平比较</text>
+    <text x="750" y="174" class="muted">独立迁移</text>
+  </g>
+  <path d="M40 190V196Q40 202 46 202H530Q536 202 536 196V190M568 190V196Q568 202 574 202H794Q800 202 800 196V190" fill="none" stroke="#a0b9ac" stroke-width="2"/>
+  <text x="288" y="230" class="muted" style="font-size:19px">前四题已有作答</text>
+  <text x="684" y="230" class="muted" style="font-size:19px">两题未作答</text>
+</svg>

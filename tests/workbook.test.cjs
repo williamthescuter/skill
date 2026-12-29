@@ -6,6 +6,7 @@ const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(require.resolve('playwright', { paths: [__dirname, process.execPath] }));
 const { example, lab } = require('./lab.cjs');
+const { prepareDecisions } = require('./prepare-decisions.cjs');
 
 let browser;
 before(async () => {
@@ -118,6 +119,11 @@ test('answers and support history survive two generations of saved copies', asyn
   assert.equal(await final.getByLabel('我的回答').inputValue(), '修改后的回答');
   assert.equal(read(revised).attempts[1].answer, second);
   assert.equal(read(saved).attempts[0].answer, first);
+});
+
+test('review preserves progress and V1 handoff keeps other exercises and draft history private', async t => {
+  const { root } = lab(t);
+  await prepareDecisions(browser, root);
 });
 
 test('handoff is editable, scoped to one attempt, and does not expose hidden hints', async t => {

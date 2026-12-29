@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="526" viewBox="0 0 840 526" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">同一句周报，根据要求和证据切换能力</title>
+  <desc id="desc">编辑发现人数增加不能证明比率提高。只需点评时到此结束。若还要求查数据，馆员检查两周的试用人数和口径。查不到时保留未知，查到且可比时，用户要自己算就由导师问一步，用户要改稿就由编辑给成句。</desc>
+  <defs>
+    <style>
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; text-anchor:middle; font-size:21px; fill:#173e36 }
+      .main { font-weight:700; font-size:23px }
+      .link { font-size:18px; fill:#345e52 }
+      .line { fill:none; stroke:#52796b; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
+      .card { fill:#fffefa; stroke:#bdcfc5; stroke-width:1.5 }
+    </style>
+    <marker id="end" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1.5 9 6 2 10.5" fill="none" stroke="#52796b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="840" height="526" rx="20" fill="#f5f6ef"/>
+  <rect x="24" y="22" width="792" height="65" rx="13" fill="#125747"/>
+  <text x="420" y="63" class="main" style="fill:#fffefa">“付费人数从 12 人增至 20 人，所以付费转化率提高了。”</text>
+
+  <g class="line" marker-end="url(#end)">
+    <path d="M208 87V108"/>
+    <path d="M396 159H534"/>
+    <path d="M208 198V249"/>
+    <path d="M396 300H534"/>
+    <path d="M208 339V397"/>
+    <path d="M208 378H629Q639 378 639 388V397"/>
+  </g>
+  <rect x="24" y="116" width="368" height="82" rx="12" fill="#e0eee5"/>
+  <text class="main" x="208" y="150">E　编辑审稿</text>
+  <text x="208" y="181">从人数能推出比率吗？</text>
+  <text class="link" x="465" y="148">只要点评</text>
+  <rect class="card" x="542" y="116" width="274" height="82" rx="12"/>
+  <text x="679" y="150">人数增加，不能证明</text>
+  <text x="679" y="179">转化率提高。</text>
+
+  <text class="link" x="315" y="232">还要核对原始记录</text>
+  <rect x="24" y="257" width="368" height="82" rx="12" fill="#e0eee5"/>
+  <text class="main" x="208" y="291">L　馆员查材料</text>
+  <text x="208" y="322">找两周试用人数，核对口径</text>
+  <text class="link" x="465" y="289">分母缺失</text>
+  <rect class="card" x="542" y="257" width="274" height="82" rx="12"/>
+  <text x="679" y="291">只确认付费人数增加，</text>
+  <text x="679" y="320">转化率变化仍未知。</text>
+
+  <text class="link" x="425" y="366">核实两周口径一致，试用人数分别为 40、80</text>
+  <rect x="24" y="405" width="368" height="98" rx="12" fill="#fff1de" stroke="#dba87b" stroke-width="1.5"/>
+  <rect x="414" y="405" width="402" height="98" rx="12" fill="#fff1de" stroke="#dba87b" stroke-width="1.5"/>
+  <text class="main" x="208" y="442" style="fill:#873c18">想自己算 → T 导师</text>
+  <text x="208" y="478">“算上周的转化率，12 该除以几？”</text>
+  <text class="main" x="615" y="442" style="fill:#873c18">要直接改稿 → E 编辑</text>
+  <text x="615" y="478">“付费转化率从 30% 降至 25%。”</text>
+</svg>

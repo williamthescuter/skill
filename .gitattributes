@@ -7,5 +7,7 @@
 *.cjs text eol=lf
 *.html text eol=lf
 *.json text eol=lf
+*.svg text eol=lf
+*.patch text eol=lf
 *.zip binary
 *.png binary

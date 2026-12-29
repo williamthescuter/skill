@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="574" viewBox="0 0 840 574" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">PocketU 怎样决定下一步</title>
+  <desc id="desc">每轮先听你的要求。只要求停就停。好奇时直接解释，具体任务从作答或作品入手，系统自学根据目标接续。顾问、馆员、导师、编辑、室友五种能力按需组合。交付后，想练就动手再试，也可以到此结束。随时可以插问或改主意。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; text-anchor:middle; fill:#153d36 }
+      .head { font-size:24px; font-weight:700 }
+      .sub { font-size:19px; fill:#375a51 }
+      .branch { fill:#fffefa; stroke:#bccfc5; stroke-width:1.5 }
+      .line { fill:none; stroke:#52796b; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round }
+      .return { stroke:#a34821 }
+      .role { font-size:21px; font-weight:700 }
+      .mark { fill:#a34821; font-family:Arial,sans-serif; font-weight:700 }
+      .icon { fill:none; stroke:#12614e; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
+    </style>
+    <marker id="head" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1.5 9 6 2 10.5" fill="none" stroke="#52796b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <marker id="again" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1.5 9 6 2 10.5" fill="none" stroke="#a34821" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="574" rx="20" fill="#f5f6ef"/>
+  <g class="line">
+    <path class="return" marker-end="url(#again)" d="M63 508H43Q28 508 28 493V73Q28 58 43 58H57"/>
+    <path marker-end="url(#head)" d="M466 66H565"/>
+    <path d="M264 96V118M187 118H694"/>
+    <path marker-end="url(#head)" d="M187 118V136"/>
+    <path marker-end="url(#head)" d="M440 118V136"/>
+    <path marker-end="url(#head)" d="M694 118V136"/>
+    <path d="M187 228V250H694V228"/>
+    <path marker-end="url(#head)" d="M440 228V267"/>
+    <path d="M440 411V438H245V456M440 438H635V456" marker-end="url(#head)"/>
+    <path marker-end="url(#head)" d="M245 438V456"/>
+  </g>
+  <g>
+    <rect x="10" y="189" width="36" height="186" fill="#f5f6ef"/>
+    <text class="sub" style="fill:#a34821" y="219" dy="0 23 23 23 23 23 23" x="28 28 28 28 28 28 28">随时插问或改口</text>
+  </g>
+
+  <rect x="65" y="20" width="398" height="76" rx="14" fill="#125747"/>
+  <text x="264" y="67" class="head" style="fill:#fffefa;font-size:27px">这一轮，你想做什么？</text>
+  <text x="515" y="52" class="sub">只说停</text>
+  <rect x="573" y="20" width="241" height="76" rx="14" class="branch"/>
+  <text x="694" y="51" class="head">暂停或取消</text>
+  <text x="694" y="79" class="sub">取消后不自动重启</text>
+
+  <g>
+    <rect class="branch" x="65" y="144" width="243" height="84" rx="14"/>
+    <rect class="branch" x="319" y="144" width="242" height="84" rx="14"/>
+    <rect class="branch" x="573" y="144" width="241" height="84" rx="14"/>
+    <text class="head" x="187" y="179">随口问问</text>
+    <text class="head" x="440" y="179">解决具体问题</text>
+    <text class="head" x="694" y="179">系统自学</text>
+    <text class="sub" x="187" y="210">直接解释，不排课</text>
+    <text class="sub" x="440" y="210">从问题或作品入手</text>
+    <text class="sub" x="694" y="210">按目标和作答接续</text>
+  </g>
+
+  <rect x="65" y="275" width="749" height="136" rx="14" fill="#e1eee5"/>
+  <text x="440" y="307" class="head">ALTER 五种能力按需组合</text>
+  <path d="M215 325V397M365 325V397M515 325V397M665 325V397" stroke="#b4cfc0" stroke-width="1.5"/>
+  <g class="icon">
+    <g transform="translate(140 344)">
+      <circle r="17"/><path d="M8-9 3 3-8 9-3-3Z" fill="#fffefa"/><path d="M8-9 3 3-3-3Z" fill="#c45c2e" stroke="#c45c2e"/>
+    </g>
+    <g transform="translate(290 344)">
+      <rect x="-16" y="-13" width="8" height="27" rx="1.5" fill="#fffefa"/>
+      <rect x="-7" y="-17" width="9" height="31" rx="1.5"/>
+      <path d="M3-12 11-14 18 12 10 14Z" fill="#fffefa"/><path d="M-15 7H-9M-6-10H1M9 6 16 4" stroke="#c45c2e"/>
+    </g>
+    <g transform="translate(440 344)">
+      <path d="M-7 7C-7 1-13 0-13-6A13 12 0 0 1 13-6C13 0 7 1 7 7ZM-6 12H6M-3 17H3" fill="#fffefa"/>
+      <path d="M-5-6 0-1 5-6M0-1V6" stroke="#c45c2e"/>
+    </g>
+    <g transform="translate(590 344)">
+      <path d="M-15 12-12 3 7-16Q9-18 11-16L15-12Q17-10 15-8L-4 11Z" fill="#fffefa"/>
+      <path d="M4-13 12-5M-12 3-4 11"/><path d="M-15 17H15" stroke="#c45c2e"/>
+    </g>
+    <g transform="translate(740 344)">
+      <circle cx="-12" cy="0" r="5" fill="#fffefa"/>
+      <circle cx="12" cy="-12" r="5" fill="#fffefa"/>
+      <circle cx="12" cy="12" r="5" fill="#c45c2e" stroke="#c45c2e"/>
+      <path d="M-7-2 7-10M-7 2 7 10"/>
+    </g>
+  </g>
+  <g class="role">
+    <text x="140" y="391"><tspan class="mark">A</tspan> 顾问</text>
+    <text x="290" y="391"><tspan class="mark">L</tspan> 馆员</text>
+    <text x="440" y="391"><tspan class="mark">T</tspan> 导师</text>
+    <text x="590" y="391"><tspan class="mark">E</tspan> 编辑</text>
+    <text x="740" y="391"><tspan class="mark">R</tspan> 室友</text>
+  </g>
+
+  <rect x="344" y="421" width="192" height="34" rx="17" fill="#f5f6ef"/>
+  <text x="440" y="445" class="sub">完成本轮请求后</text>
+  <rect x="65" y="464" width="360" height="87" rx="14" fill="#fff2df" stroke="#e0b187" stroke-width="1.5"/>
+  <text x="245" y="500" class="head" style="fill:#893a18">想接着练</text>
+  <text x="245" y="531" class="sub">给你一步，等你动手</text>
+  <rect x="455" y="464" width="359" height="87" rx="14" class="branch"/>
+  <text x="635" y="500" class="head">到这里就好</text>
+  <text x="635" y="531" class="sub">按要求收尾，不追加练习</text>
+</svg>
