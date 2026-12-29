@@ -1,0 +1,11 @@
+/.agents/
+/20??-??-??-*.md
+/my-course.html
+PocketU-*-学习副本*.html
+PocketU-*-progress*.html
+*.ics
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db

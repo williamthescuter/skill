@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8QPTSZQMBfGoLsTHaxMSo8D6Db7JqQLwbWrqPnHb+aM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>PocketU</title>
+<style>
+:root{color-scheme:light;--ink:#1d3431;--muted:#526660;--faint:#64736e;--pine:#165747;--deep:#103f35;--wash:#e2eee7;--paper:#fffefa;--line:#d6dfd8;--rust:#ac4522;--serif:Georgia,"Noto Serif SC","Songti SC",serif;--ui:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f5ef;font:16px/1.65 var(--ui);overflow-wrap:anywhere}
+h1,h2,h3,p,ol{margin:0}
+button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;background:none;padding:0;color:var(--pine);font-size:14px;font-weight:600;line-height:1.45}
+button:hover{background:#e6ede7}
+button:disabled{opacity:.42;cursor:default}
+button,summary,a{touch-action:manipulation}
+a{color:var(--pine);text-underline-offset:3px}
+:focus-visible{outline:3px solid #c96030;outline-offset:4px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.solid,.outline{padding:11px 17px;min-height:44px}
+.solid{background:var(--pine);color:white}
+.solid:hover{background:var(--deep)}
+.outline{border:1px solid #a7bcb0}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.dim{font-size:13px;color:var(--muted)}
+.shell{width:min(1120px,92vw);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+header .shell{height:76px}
+.brand{display:flex;align-items:center;gap:10px;font:bold 27px/1 Georgia,serif;color:var(--deep);letter-spacing:-1px}
+.brand small{margin-left:5px;border-left:1px solid #c1cec6;padding-left:14px;font:500 14px/1.4 var(--ui);letter-spacing:.04em;color:var(--muted)}
+#status{margin-right:9px;font-size:13px;color:var(--muted);text-align:right}
+#save{white-space:nowrap;font-size:14px}
+.layout{display:grid;grid-template-columns:29% minmax(0,1fr);align-items:start;gap:5%;padding-block:42px}
+aside{padding-top:8px;min-width:0}
+.art{width:100%;max-width:280px;height:auto;margin:0 auto 15px}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.4;text-wrap:pretty}
+h1{font-size:clamp(26px,2.35vw,34px);letter-spacing:.01em}
+#goal{font-size:15px;line-height:1.8;margin-top:12px;color:var(--muted);white-space:pre-line;text-wrap:balance}
+#scope{margin-top:12px;font-size:14px}
+#scope summary{color:var(--pine);font-weight:600}
+#scope p{font-size:14px;margin-top:8px;white-space:pre-line}
+.stats{margin-block:30px 14px}
+.stats .row{font-size:14px;font-weight:600}
+progress{display:block;width:100%;height:5px;margin-top:10px;border:0;border-radius:10px;overflow:hidden;background:#dce4dc;accent-color:var(--pine)}
+progress::-webkit-progress-bar{background:#dce4dc}
+progress::-webkit-progress-value{background:var(--pine)}
+progress::-moz-progress-bar{background:var(--pine)}
+ol{list-style:none;padding:0}
+nav li+li{margin-top:5px}
+.step{display:grid;width:100%;grid-template-columns:29px 1fr auto;gap:9px;padding:13px 12px;text-align:left;font-size:15px;font-weight:500;color:var(--muted)}
+.step[aria-current]{background:#dfeae1;color:var(--deep);font-weight:700}
+.num{font:600 14px/1.3 ui-monospace,Consolas,monospace;color:var(--faint)}
+.step[aria-current] .num{color:var(--pine)}
+.step.done .num{border-bottom:2px solid var(--pine)}
+.step small{white-space:nowrap;font-size:12px;font-weight:400}
+#review{margin-top:14px;min-height:40px;padding:6px 10px}
+.mobile{display:none}
+.sheet{position:relative;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:18px;box-shadow:0 7px 22px #203f2f06,0 2px 4px #203f2f04;padding:34px clamp(25px,3.4vw,46px) 30px}
+.ticker{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--pine)}
+#duration{letter-spacing:normal;font-weight:500;color:var(--muted);white-space:nowrap}
+#when{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(26px,2.5vw,35px);margin-block:13px 23px;color:#172f2b}
+h2:focus{outline:none}
+#context{border-left:3px solid #cf6d41;background:#f8f3e8;color:#3c4238;padding:16px 20px;font-size:16px;line-height:1.85;white-space:pre-wrap}
+#sourceLine{font-size:12.5px;color:var(--faint);margin-top:9px;display:flex;gap:7px;align-items:flex-start;line-height:1.65}
+#sourceLine svg{width:15px;height:15px;margin-top:3px}
+#task{margin-block:24px 19px;font-size:18px;line-height:1.75;font-weight:600;white-space:pre-wrap;text-wrap:pretty}
+.tools{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 17px}
+.tools button{min-height:37px;border:1px solid var(--line);padding:7px 12px;font-size:13px}
+.tools button[aria-expanded=true]{background:var(--wash);border-color:#b8d1c6}
+.tools .chev{width:13px;height:13px;margin-left:2px}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.help{margin-bottom:16px;white-space:pre-wrap;padding:14px 18px;background:#edf4ee;border-radius:8px;font-size:15px}
+.label{font-size:14px;font-weight:600;margin-bottom:8px}
+.label .dim{font-weight:400;font-size:12px}
+textarea{display:block;resize:vertical;width:100%;padding:14px 17px;border:1px solid #81948a;border-radius:10px;line-height:1.75;background:#fff;min-height:135px;caret-color:var(--pine)}
+textarea::placeholder{color:#586d64;opacity:1}
+textarea:focus{outline:3px solid #cae3d8;outline-offset:0;border-color:var(--pine)}
+.actions{margin-top:22px;gap:14px}
+#next{min-height:44px;padding:7px 10px}
+dialog{width:min(92vw,600px);max-height:88dvh;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #092a2133}
+dialog::backdrop{background:#0a241f66}
+dialog h3{font:700 23px/1.4 var(--serif)}
+dialog p{font-size:14px;color:var(--muted);margin:12px 0 16px}
+.close{padding:8px;min-width:40px;height:40px}
+#preview{height:min(40vh,330px);font-size:15px}
+#copyNote{max-width:60%}
+#entries li{padding-block:15px;border-top:1px solid var(--line)}
+#entries p{white-space:pre-wrap;margin:8px 0}
+#entries button{min-height:38px;min-width:42px;padding:6px 10px;flex:none}
+#saveTip{display:none}
+@media(min-width:901px) and (max-height:790px){
+  header .shell{height:64px}
+  .layout{padding-block:24px}
+  .sheet{padding-block:24px}
+  h2{margin-block:9px 17px}
+  #task{margin-block:18px 13px}
+  #answer{min-height:110px;height:120px}
+  .actions{margin-top:16px}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:31% minmax(0,1fr);gap:3%;padding-block:28px}
+  .sheet{padding:25px 24px}
+  .step{padding:12px 8px;grid-template-columns:24px 1fr;gap:6px;font-size:14px}
+  .step small{display:none}
+  #status{max-width:240px;text-wrap:balance}
+}
+@media(max-width:720px){
+  .shell{width:min(92%,600px)}
+  .layout{display:block;padding-block:20px}
+  header .shell{height:62px}
+  .brand{font-size:23px;gap:6px}
+  .brand svg{width:30px;height:32px}
+  .brand small,.art,#status{display:none}
+  #save{min-height:40px;padding:8px 12px;font-size:13px}
+  aside{padding-top:0}
+  h1{font-size:24px}
+  #goal{font-size:14px;margin-top:6px;line-height:1.6}
+  .stats{margin:14px 0}
+  .stats .row{font-size:13px}
+  .mobile{display:inline-flex;min-height:38px;padding:4px 7px}
+  #route:not(.open){display:none}
+  #route{margin-bottom:16px}
+  .step{grid-template-columns:28px 1fr auto}
+  .step small{display:block}
+  #review{margin-top:6px}
+  progress{margin-top:5px}
+  .sheet{padding:22px 18px;border-radius:14px}
+  h2{margin-block:10px 16px;font-size:24px}
+  #task{font-size:16px;margin-block:17px 12px}
+  #context{font-size:15px;padding:12px 14px;line-height:1.75}
+  .tools{margin-bottom:13px;gap:6px}
+  .tools button{gap:5px;padding-inline:8px;min-height:40px}
+  .actions{margin-top:16px;gap:8px}
+  .actions button{font-size:14px;padding-inline:10px}
+  #saveTip{display:block;margin:16px 0 4px;text-align:center}
+  dialog{padding:20px}
+  .label .dim{font-size:11px}
+}
+@media(max-width:380px){
+  .sheet{padding:18px 14px}
+  #handoff .icon{display:none}
+  .tools button{font-size:12px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+<header>
+  <div class="shell row between">
+    <div class="brand">
+      <svg width="38" height="40" viewBox="0 0 38 40" aria-hidden="true">
+        <path fill="#c95c33" d="M13 4 32 1l3 24L16 30z"/>
+        <path fill="#165747" d="M2 7 19 12 36 7v16q0 10-17 15Q2 33 2 23z"/>
+        <path fill="none" stroke="#faf9ee" stroke-width="2.4" stroke-linecap="round" d="M10 16v7q0 4 9 7 9-3 9-7v-7"/>
+      </svg>
+      PocketU <small data-i="brand"></small>
+    </div>
+    <div class="row">
+      <span id="status" role="status"></span>
+      <button id="save" class="outline"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-i="save"></span></button>
+    </div>
+  </div>
+</header>
+<main class="shell layout">
+  <aside>
+    <svg class="art" viewBox="0 0 280 118" aria-hidden="true">
+      <ellipse cx="135" cy="99" rx="106" ry="8" fill="#dae3d8"/>
+      <circle cx="177" cy="43" r="36" fill="#f4c585"/>
+      <g stroke="#245c50" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38 48q39-15 97 10 52-26 103-10l-8 48q-43-7-96 9-51-16-87-9z" stroke-width="2" fill="#256b54"/>
+        <path d="M43 43q45-13 91 12 43-26 98-13l-10 47q-43-5-88 12-40-16-83-11z" fill="#e1e7d7" stroke-width="1.4"/>
+        <path d="M48 39q40-12 86 16 42-27 92-17l-9 45q-41-3-83 15Q98 82 56 85z" fill="#fffdf4" stroke-width="1.3"/>
+        <path d="M54 34q39-9 80 21 39-30 86-22l-9 46q-38-5-77 16Q97 76 63 80z" stroke-width="1.4" fill="#fffcf2"/>
+        <path d="M134 55v40" stroke-width="2"/>
+        <path d="M134 55q31-25 68-23-38 4-68 26z" stroke="none" fill="#d9dfce"/>
+        <path d="M121 57q-22-13-52-12m51 19Q93 50 71 52m50 19Q97 58 72 59m35 12q-18-6-32-5M148 57q26-16 58-14m-58 21q26-15 56-14m-56 20q26-15 54-13m-55 20q18-11 35-12" fill="none" opacity=".62"/>
+        <path d="M166 62q-6 15-8 36l9-6 7 3 6-38z" fill="#da693a" stroke="none"/>
+        <path d="M83 31 58 9l-6-1 1 6 25 23z" fill="#df713c" stroke-width="1.4"/>
+        <path d="m83 31 4 10-9-4z" fill="#fffdf4"/>
+        <path d="m84 40 3-2v3z" fill="#245c50"/>
+        <path d="m54 15 5-5m-2 7 5-5M110 23l-3-9m13 11 3-16m7 20 7-9m102 5 6-4m-2 13h11" fill="none" stroke-width="1.8"/>
+        <path d="M31 63c-20-8-18-19-9-16 7 3 7 9 9 16Zm211 14q5-19 16-13-1 10-16 13Z" fill="#79a789"/>
+      </g>
+    </svg>
+    <h1 id="course"></h1>
+    <p id="goal"></p>
+    <details id="scope" hidden><summary data-i="scope"></summary><p id="baseline"></p><p id="defer"></p></details>
+    <div class="stats">
+      <div class="row between wrap">
+        <div class="row"><span id="count"></span><span class="dim" id="total"></span></div>
+        <button class="mobile" id="menu" aria-expanded="false" aria-controls="route"><span data-i="menu"></span><svg class="icon chev" aria-hidden="true"><use href="#down"/></svg></button>
+      </div>
+      <progress id="progress" aria-labelledby="count" value="0" max="1"></progress>
+    </div>
+    <nav id="route">
+      <ol id="steps"></ol>
+      <button id="review"><svg class="icon" aria-hidden="true"><use href="#list"/></svg><span data-i="review"></span></button>
+    </nav>
+  </aside>
+  <article class="sheet" aria-labelledby="session">
+    <div class="row between wrap ticker">
+      <span id="index"></span>
+      <div class="row wrap"><span id="when"></span><span class="row" id="duration"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="minutes"></span></span></div>
+    </div>
+    <h2 id="session" tabindex="-1"></h2>
+    <p id="context"></p>
+    <div id="sourceLine"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg><span id="source"></span></div>
+    <p id="task"></p>
+    <div class="tools">
+      <button id="hintButton" aria-expanded="false" aria-controls="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-3-3-3-8a6 6 0 0 1 12 0c0 5-3 5-3 8zM10 21h4"/></svg><span data-i="hint"></span><svg class="icon chev" aria-hidden="true"><use href="#down"/></svg></button>
+      <button id="checkButton" aria-expanded="false" aria-controls="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span data-i="check"></span><svg class="icon chev" aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+    <div class="help" id="hint" hidden></div>
+    <div class="help" id="check" hidden></div>
+    <div class="row between label"><label data-i="answer" for="answer"></label><span class="dim" id="chars"></span></div>
+    <textarea id="answer" rows="4" aria-describedby="task" autocomplete="off"></textarea>
+    <div class="actions row between wrap">
+      <button id="handoff" class="solid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4V4h16v14h-7l-5 4v-4H6zM8 9h8m-8 4h5"/></svg><span data-i="handoff"></span></button>
+      <button id="next"><span id="nextLabel"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </article>
+  <div class="dim" id="saveTip" role="status"></div>
+</main>
+<dialog id="transfer" aria-labelledby="transferTitle">
+  <div class="row between"><h3 id="transferTitle" data-i="handoff"></h3><button class="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p id="privacy" data-i="privacy"></p>
+  <textarea id="preview" aria-labelledby="transferTitle" aria-describedby="privacy" spellcheck="false"></textarea>
+  <div class="row between actions"><span class="dim" id="copyNote" role="status"></span><button id="copy" class="solid" data-i="copy"></button></div>
+</dialog>
+<dialog id="all" aria-labelledby="allTitle">
+  <div class="row between"><h3 id="allTitle" data-i="review"></h3><button class="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p data-i="note"></p>
+  <ol id="entries"></ol>
+</dialog>
+<noscript>请在支持 JavaScript 的浏览器中打开练习册。 Open in a browser with JavaScript enabled.</noscript>
+<script id="pocket-u-data" type="application/json">{"version":1,"plan":{"title":"写一句站得住的话","goal":"分清原话、事实和推断，写出经得起追问的结论。","budgetMinutes":25,"lang":"zh","sessions":[{"title":"这 88% 指的是谁？","minutes":6,"context":"同一份视频笔记，概要写的是“免费课程有 88% 的报名者半途而废”。章节记录写的是“88% 开始上课的人没有完成”。笔记末尾说明，原视频未列出这组数字的出处。","task":"只凭这份笔记，你会怎样用一句话向读者介绍这条信息？","hint":"想象有 100 个人报名，只有 60 个人真正点开了第一课。两处的百分比算的是同一批人吗？","check":"让读者知道谁说过什么。分母有分歧时，不擅自选定一种口径。可以不写数字，也可以明确转述并保留限制。","source":"ALTER 视频笔记 · 概要、01:44–02:10、口径提醒"},{"title":"找到推理的断点","minutes":8,"context":"一位同学读完笔记后写道，“既然这么多人没有完成免费课程，那就说明他们缺少自律。”\n\n先假设课程的未完成率已经核实。","task":"给作者留一条批注。用具体反例指出推理的断点，再说说还缺什么证据。","hint":"试着找一个很自律、但会主动停止一门课的人。","check":"反例既能解释为什么没有完成课程，又能让“缺少自律”这个推断不成立。批注要让作者知道还需要查什么。","source":"ALTER 视频笔记 · Editor 17:51–18:24。例句为练习虚构。"},{"title":"换个现场，再试一次","minutes":11,"context":"模拟提案｜一家书店试行夜间读书会。首月 40 位到场者中，32 位在离场时表示愿意再来。店长拟发出海报，“八成顾客每周都会回来读书”。","task":"给店长写一则两句话的建议。第一句是你愿意放上海报的文案，第二句说清用什么观察来检验原来的承诺。","check":"文案准确交代样本和实际观察到的行为。验证办法能区分一次表态与连续多周的行动，对象与原承诺一致。","source":"PocketU 自编案例 · 所有数据均为练习设定"}]},"current":0,"attempts":[{"answer":"","hintViewed":false,"checkViewed":false},{"answer":"","hintViewed":false,"checkViewed":false},{"answer":"","hintViewed":false,"checkViewed":false}]}</script>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const frame = document.documentElement.cloneNode(true);
+  const data = JSON.parse($('pocket-u-data').textContent);
+  const { plan, attempts } = data;
+  const { sessions } = plan;
+  const en = plan.lang === 'en';
+  const t = en ? {
+    brand: 'Offline workbook', save: 'Save a copy', scope: 'Study notes', baseline: 'Starting point', defer: 'For later',
+    menu: 'Exercises', review: 'Review answers', exercise: 'Exercise', min: 'min', total: 'total', count: 'answered',
+    answer: 'My answer', chars: 'characters', hint: 'Get a hint', check: 'Self-check', next: 'Next',
+    prompt: 'Write a first attempt, even if you’re unsure.', handoff: 'Take to tutor', close: 'Close',
+    note: 'These are your drafts. The count tracks answers, not mastery. Choose an exercise to revise it.',
+    privacy: 'Review this exercise, then copy it into Codex. Nothing is sent automatically.',
+    copy: 'Copy text', copied: 'Copied. Paste into Codex to continue.', manual: 'Select and copy the text manually.',
+    idle: 'Answers stay on this page. Save a copy before closing.', saved: 'Download requested. Reopen the new copy next time.',
+    empty: 'No answer yet', opened: 'Opened', none: 'No help opened', edit: 'Open',
+    goal: 'Goal', context: 'Material', task: 'Prompt', source: 'Source', help: 'Support used', clue: 'Hint',
+    request: 'Review the reasoning in this attempt against my goal. Flag the most important gap without rewriting for me.',
+    start: 'Help me start this exercise with a single question. Hold back the solution.'
+  } : {
+    brand: '离线练习册', save: '保存副本', scope: '学习说明', baseline: '起点', defer: '暂缓',
+    menu: '切换练习', review: '回看作答', exercise: '练习', min: '分钟', total: '共', count: '已作答',
+    answer: '我的回答', chars: '字', hint: '给点提示', check: '自检标准', next: '下一题',
+    prompt: '先写下你的判断，拿不准也没关系。', handoff: '带回导师', close: '关闭',
+    note: '这里保留了你的草稿。作答数只记录尝试，掌握情况还需检验。点开任意一题可以继续修改。',
+    privacy: '只带回这一题。可以先删改，再复制到 Codex 对话中。不会自动发送。',
+    copy: '复制本题', copied: '已复制，粘贴到 Codex 即可继续。', manual: '请选中上方文字，手动复制。',
+    idle: '作答仅留在本页，离开前请保存', saved: '已请求下载，下次请打开新副本',
+    empty: '尚未作答', opened: '已查看', none: '未打开提示或自检', edit: '打开',
+    goal: '目标', context: '材料', task: '题目', source: '来源', help: '练习记录', clue: '提示',
+    request: '请按学习目标检查我的思路，指出影响最大的一处问题。先别替我改写。',
+    start: '请只用一个问题带我开始这道练习，暂时不要告诉我答案。'
+  };
+  const set = (id, value) => { $(id).textContent = value; };
+  function make(tag, text, name) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (name) el.className = name;
+    return el;
+  }
+  const n = i => String(i + 1).padStart(2, '0');
+  const mins = x => x + ' ' + t.min;
+  const answered = a => a.answer.trim().length > 0;
+  const lesson = () => sessions[data.current];
+  const draft = () => attempts[data.current];
+  const last = () => data.current + 1 === sessions.length;
+  const label = (k, v) => k + (en ? ': ' : '　') + v;
+  const status = msg => { set('status', msg); set('saveTip', msg); };
+  let dirty = false;
+  function mark() {
+    if (!dirty) status(t.idle);
+    dirty = true;
+  }
+  window.addEventListener('beforeunload', event => {
+    if (!dirty) return;
+    event.preventDefault();
+    event.returnValue = true;
+  });
+  document.title = plan.title + ' · PocketU';
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t[el.dataset.i]; });
+  document.querySelectorAll('.close').forEach(el => {
+    el.setAttribute('aria-label', t.close);
+    el.onclick = () => el.closest('dialog').close();
+  });
+
+  set('course', plan.title);
+  set('goal', plan.goal);
+  $('answer').placeholder = t.prompt;
+  $('scope').hidden = !(plan.baseline || plan.defer);
+  for (const k of ['baseline','defer']) {
+    if (plan[k]) set(k, label(t[k], plan[k]));
+    else $(k).hidden = true;
+  }
+  $('route').setAttribute('aria-label', t.menu);
+  const total = mins(sessions.reduce((sum, s) => sum + s.minutes, 0));
+  set('total', en ? total + ' ' + t.total : t.total + ' ' + total);
+  $('progress').max = sessions.length;
+  status(t.idle);
+
+  const buttons = sessions.map((s, i) => {
+    const button = make('button', '', 'step');
+    button.append(make('span', n(i), 'num'), make('span', s.title), make('small', mins(s.minutes)));
+    button.onclick = () => show(i);
+    const li = make('li', '');
+    li.append(button);
+    $('steps').append(li);
+    return button;
+  });
+  function updateCounts() {
+    const count = attempts.filter(answered).length;
+    const fraction = count + ' / ' + sessions.length;
+    set('count', en ? fraction + ' ' + t.count : t.count + ' ' + fraction);
+    $('progress').value = count;
+    set('chars', Array.from(draft().answer.trim()).length + ' ' + t.chars);
+    buttons.forEach((button, i) => {
+      const filled = answered(attempts[i]);
+      button.classList.toggle('done', filled);
+      button.setAttribute('aria-label', [n(i), sessions[i].title, mins(sessions[i].minutes), filled ? t.count : t.empty].join(' · '));
+    });
+  }
+  function menu(open) {
+    $('route').classList.toggle('open', open);
+    $('menu').setAttribute('aria-expanded', String(open));
+  }
+  $('menu').onclick = () => menu(!$('route').classList.contains('open'));
+
+  function reveal(key, open) {
+    $(key).hidden = !open;
+    $(key + 'Button').setAttribute('aria-expanded', String(open));
+    if (open && !draft()[key + 'Viewed']) {
+      draft()[key + 'Viewed'] = true;
+      mark();
+    }
+  }
+  for (const key of ['hint', 'check']) {
+    $(key + 'Button').onclick = () => reveal(key, $(key).hidden);
+  }
+  function show(i, first = false) {
+    data.current = i;
+    menu(false);
+    const s = lesson();
+    buttons.forEach((b, j) => {
+      if (j === i) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    set('index', t.exercise + ' ' + n(i) + ' / ' + n(sessions.length - 1));
+    set('minutes', mins(s.minutes));
+    const offset = s.start?.slice(16);
+    set('when', s.start ? s.start.slice(0, 16).replace('T', ' ') + ' (UTC' + (offset === 'Z' ? '' : offset) + ')' : '');
+    set('session', s.title);
+    set('task', s.task);
+    set('context', s.context || '');
+    $('context').hidden = !s.context;
+    $('sourceLine').hidden = !s.source;
+    set('source', s.source || '');
+    if (s.url && /^https:\/\//i.test(s.url)) {
+      const link = make('a', s.source + ' ↗');
+      link.href = s.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      $('source').replaceChildren(link);
+    }
+    for (const k of ['hint', 'check']) {
+      set(k, s[k] || '');
+      $(k + 'Button').hidden = !s[k];
+      reveal(k, false);
+    }
+    $('answer').value = draft().answer;
+    set('nextLabel', last() ? t.review : t.next);
+    updateCounts();
+    if (!first) {
+      $('session').focus({ preventScroll: true });
+      const sheet = document.querySelector('.sheet');
+      if (sheet.getBoundingClientRect().top < 0 || matchMedia('(max-width:720px)').matches) {
+        sheet.scrollIntoView({ block: 'start' });
+      }
+    }
+  }
+  $('answer').oninput = () => {
+    draft().answer = $('answer').value;
+    mark();
+    updateCounts();
+  };
+  function help(a) {
+    const items = [a.hintViewed && t.clue, a.checkViewed && t.check].filter(Boolean);
+    return items.length ? label(t.opened, items.join(' · ')) : t.none;
+  }
+  function review() {
+    $('entries').replaceChildren();
+    sessions.forEach((s, i) => {
+      const a = attempts[i];
+      const li = make('li', '');
+      const heading = make('div', '', 'row between');
+      const button = make('button', t.edit, 'outline');
+      button.setAttribute('aria-label', t.edit + ' ' + s.title);
+      button.onclick = () => { $('all').close(); show(i); };
+      heading.append(make('strong', n(i) + '  ' + s.title), button);
+      li.append(heading, make('p', answered(a) ? a.answer : t.empty), make('div', help(a), 'dim'));
+      $('entries').append(li);
+    });
+    $('all').showModal();
+    $('all').scrollTop = 0;
+  }
+  $('review').onclick = review;
+  $('next').onclick = () => last() ? review() : show(data.current + 1);
+
+  $('handoff').onclick = () => {
+    const a = draft();
+    const s = lesson();
+    const request = answered(a) ? t.request : t.start;
+    const sections = [
+      [t.goal, plan.goal], [t.exercise, s.title], [t.context, s.context],
+      [t.source, s.source], [t.task, s.task], [t.answer, answered(a) ? a.answer : t.empty],
+      [t.help, help(a)], [t.clue, a.hintViewed && s.hint], [t.check, a.checkViewed && s.check]
+    ];
+    const lines = sections.filter(([, value]) => value)
+      .map(([name, value]) => '> ' + label(name, value).replace(/\r\n?|\n/g, '\n> '));
+    $('preview').value = '$pocket-u ' + request + '\n\n' + lines.join('\n');
+    set('copyNote', '');
+    $('transfer').showModal();
+  };
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('preview').value);
+      set('copyNote', t.copied);
+    } catch {
+      $('preview').focus();
+      $('preview').select();
+      set('copyNote', t.manual);
+    }
+  };
+  $('save').onclick = () => {
+    // Serialize the unfilled page with a single data block, never a live DOM or dialog.
+    frame.querySelector('#pocket-u-data').textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+    const file = new Blob(['<!doctype html>\n', frame.outerHTML], { type: 'text/html;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    const title = Array.from(plan.title.replace(/[\\/:*?"<>|]/g, '-')).slice(0, 55).join('');
+    link.download = 'PocketU-' + title + (en ? '-progress' : '-学习副本') + '.html';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    dirty = false;
+    status(t.saved);
+  };
+  show(data.current, true);
+});
+</script>
+</body>
+</html>
